@@ -14,18 +14,17 @@ const (
 )
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
 	if steps <= 0 {
-		return 0, errors.New("steps <= 0")
+		return 0, errors.New("steps must be > 0")
 	}
 	if weight <= 0 {
-		return 0, errors.New("weight <= 0")
+		return 0, errors.New("weight must be > 0")
 	}
 	if height <= 0 {
-		return 0, errors.New("height <= 0")
+		return 0, errors.New("height must be > 0")
 	}
 	if duration <= 0 {
-		return 0, errors.New("duration <= 0")
+		return 0, errors.New("duration must be > 0")
 	}
 	speed := MeanSpeed(steps, height, duration)
 	durInMin := duration.Minutes()
@@ -33,18 +32,17 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
 	if steps <= 0 {
-		return 0, errors.New("steps <= 0")
+		return 0, errors.New("steps must be > 0")
 	}
 	if weight <= 0 {
-		return 0, errors.New("weight <= 0")
+		return 0, errors.New("weight must be > 0")
 	}
 	if height <= 0 {
-		return 0, errors.New("height <= 0")
+		return 0, errors.New("height must be > 0")
 	}
 	if duration <= 0 {
-		return 0, errors.New("duration <= 0")
+		return 0, errors.New("duration must be > 0")
 	}
 	speed := MeanSpeed(steps, height, duration)
 	durInMin := duration.Minutes()
@@ -52,7 +50,6 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 }
 
 func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
-	// TODO: реализовать функцию
 	if steps <= 0 {
 		return 0
 	}
@@ -67,7 +64,6 @@ func MeanSpeed(steps int, height float64, duration time.Duration) float64 {
 }
 
 func Distance(steps int, height float64) float64 {
-	// TODO: реализовать функцию
 	if steps <= 0 {
 		return 0
 	}

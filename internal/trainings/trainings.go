@@ -12,7 +12,6 @@ import (
 )
 
 type Training struct {
-	// TODO: добавить поля
 	Steps        int
 	TrainingType string
 	Duration     time.Duration
@@ -20,7 +19,6 @@ type Training struct {
 }
 
 func (t *Training) Parse(datastring string) (err error) {
-	// TODO: реализовать функцию
 	if datastring == "" {
 		return errors.New("have not datastring")
 	}
@@ -47,7 +45,6 @@ func (t *Training) Parse(datastring string) (err error) {
 }
 
 func (t Training) ActionInfo() (string, error) {
-	// TODO: реализовать функцию
 	dist := spentenergy.Distance(t.Steps, t.Personal.Height)
 	speed := spentenergy.MeanSpeed(t.Steps, t.Personal.Height, t.Duration)
 	var calories float64
@@ -56,12 +53,12 @@ func (t Training) ActionInfo() (string, error) {
 	case "Бег":
 		calories, err = spentenergy.RunningSpentCalories(t.Steps, t.Personal.Weight, t.Personal.Height, t.Duration)
 		if err != nil {
-			return "", err
+			return "", fmt.Errorf("error in func RunningSpentCalories: %w", err)
 		}
 	case "Ходьба":
 		calories, err = spentenergy.WalkingSpentCalories(t.Steps, t.Personal.Weight, t.Personal.Height, t.Duration)
 		if err != nil {
-			return "", err
+			return "", fmt.Errorf("error in func WalkingSpentCalories: %w", err)
 		}
 	default:
 		return "", errors.New("have not TrainingType")
